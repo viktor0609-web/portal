@@ -14,7 +14,7 @@ app.use(morgan('dev'));  // Use 'dev' format for concise logs
 
 // Allowed origins: local dev + production frontend
 const allowedOrigins = [
-  process.env.CLIENT_URL || "http://localhost:3000"
+  process.env.CLIENT_URL || "http://localhost:8080"
 ];
 
 // CORS middleware

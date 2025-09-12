@@ -17,6 +17,7 @@ export const createCourseGroup = async (req, res) => {
     await newCourseGroup.save();
     res.status(201).json({ message: 'Course Group created successfully', data: newCourseGroup });
   } catch (error) {
+    console.log(error);
     res.status(500).json({ message: 'Error creating Course Group', error: error.message });
   }
 };
@@ -27,6 +28,7 @@ export const getAllCourseGroups = async (req, res) => {
     const courseGroups = await CourseGroup.find().populate('createdBy', 'name email');
     res.status(200).json({ message: 'Course Groups fetched successfully', data: courseGroups });
   } catch (error) {
+    console.log(error);
     res.status(500).json({ message: 'Error fetching Course Groups', error: error.message });
   }
 };
@@ -55,6 +57,7 @@ export const createCourse = async (req, res) => {
     await newCourse.save();
     res.status(201).json({ message: 'Course created successfully', data: newCourse });
   } catch (error) {
+    console.log(error);
     res.status(500).json({ message: 'Error creating Course', error: error.message });
   }
 };
@@ -66,6 +69,7 @@ export const getCoursesByGroup = async (req, res) => {
     const courses = await Course.find({ group: groupId }).populate('createdBy', 'name email').populate('group', 'title');
     res.status(200).json({ message: 'Courses fetched successfully', data: courses });
   } catch (error) {
+    console.log(error);
     res.status(500).json({ message: 'Error fetching Courses', error: error.message });
   }
 };
@@ -81,7 +85,8 @@ export const getCourse = async (req, res) => {
     }
 
     res.status(200).json({ message: 'Course fetched successfully', data: course });
-  } catch (error) {
+  } catch (error) { 
+    console.log(error);
     res.status(500).json({ message: 'Error fetching Course', error: error.message });
   }
 };
@@ -104,6 +109,7 @@ export const updateCourse = async (req, res) => {
 
     res.status(200).json({ message: 'Course updated successfully', data: updatedCourse });
   } catch (error) {
+    console.log(error);
     res.status(500).json({ message: 'Error updating Course', error: error.message });
   }
 };
@@ -120,6 +126,7 @@ export const deleteCourse = async (req, res) => {
 
     res.status(200).json({ message: 'Course deleted successfully' });
   } catch (error) {
+    console.log(error);
     res.status(500).json({ message: 'Error deleting Course', error: error.message });
   }
 };
