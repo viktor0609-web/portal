@@ -21,22 +21,21 @@ const generateRefreshToken = (id, role) =>
 // Register user & create HubSpot contact
 export const registerUser = async (req, res) => {
   try {
-    const { username, email, phone, password, role } = req.body;
-    if (!username || !email || !phone || !password) {
+    const { username, email, phone, role } = req.body;
+    if (!username || !email || !phone) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
     const existing = await User.findOne({ $or: [{ email }, { username }] });
     if (existing) return res.status(400).json({ message: "User already exists" });
 
-    const hashed = await bcrypt.hash(password, 10);
     const verificationToken = crypto.randomBytes(32).toString("hex");
 
     const user = await User.create({
       username,
       email,
       phone,
-      password: hashed,
+      password: "hashed",
       role: role || "user",
       verificationToken,
     });
